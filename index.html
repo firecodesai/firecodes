@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FireCodes AI | Fast, Simple, Reliable Fire Code Solutions</title>
+  <meta name="description" content="FireCodes AI is an AI-powered tool for fire protection professionals to get fast code-backed answers with direct code references." />
+  <style>
+    :root{
+      --bg:#0b1220;
+      --panel:#0f1a30;
+      --card:#111f3a;
+      --text:#e7eefc;
+      --muted:#b7c6ee;
+      --line:rgba(255,255,255,.10);
+      --accent:#6aa8ff;
+      --accent2:#7cf0c5;
+      --shadow:0 18px 50px rgba(0,0,0,.35);
+      --radius:18px;
+      --max:1100px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--text);
+      background:
+        radial-gradient(1200px 650px at 10% -10%, rgba(106,168,255,.22), transparent 60%),
+        radial-gradient(900px 520px at 90% 10%, rgba(124,240,197,.16), transparent 55%),
+        linear-gradient(180deg, var(--bg) 0%, #070b14 100%);
+      line-height:1.6;
+    }
+    a{color:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:28px 18px 80px;}
+    .topbar{
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 16px;
+      border:1px solid var(--line);
+      background:rgba(15,26,48,.65);
+      backdrop-filter: blur(10px);
+      border-radius:14px;
+      box-shadow:0 10px 30px rgba(0,0,0,.25);
+      position:sticky; top:14px; z-index:10;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px; text-decoration:none;
+      font-weight:700; letter-spacing:.2px;
+    }
+    .logo{
+      width:34px; height:34px; border-radius:10px;
+      background: linear-gradient(135deg, rgba(106,168,255,1), rgba(124,240,197,1));
+      box-shadow:0 10px 30px rgba(106,168,255,.18);
+    }
+    .nav{
+      display:flex; gap:10px; flex-wrap:wrap;
+    }
+    .pill{
+      font-size:13px;
+      padding:8px 10px;
+      border:1px solid var(--line);
+      background:rgba(17,31,58,.7);
+      border-radius:999px;
+      color:var(--muted);
+      text-decoration:none;
+      transition:transform .12s ease, border-color .12s ease;
+    }
+    .pill:hover{transform: translateY(-1px); border-color:rgba(106,168,255,.45)}
+    header.hero{
+      margin-top:22px;
+      border-radius:var(--radius);
+      background: linear-gradient(180deg, rgba(17,31,58,.85), rgba(15,26,48,.55));
+      border:1px solid var(--line);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .hero-inner{padding:34px 24px 24px}
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      font-size:12px; letter-spacing:.18em;
+      text-transform:uppercase; color:var(--muted);
+      padding:10px 12px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:rgba(11,18,32,.35);
+    }
+    .dot{
+      width:8px; height:8px; border-radius:999px;
+      background: var(--accent2);
+      box-shadow:0 0 0 6px rgba(124,240,197,.12);
+    }
+    h1{
+      margin:16px 0 10px;
+      font-size: clamp(30px, 4.2vw, 46px);
+      line-height:1.12;
+      letter-spacing:-.02em;
+    }
+    .sub{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size: clamp(16px, 2.1vw, 19px);
+      max-width: 78ch;
+    }
+    .cta-row{display:flex; gap:12px; flex-wrap:wrap; margin-top:18px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:12px 14px;
+      border-radius:12px;
+      border:1px solid var(--line);
+      text-decoration:none;
+      font-weight:650;
+      transition:transform .12s ease, border-color .12s ease, box-shadow .12s ease;
+    }
+    .btn.primary{
+      border-color: rgba(106,168,255,.55);
+      background: linear-gradient(135deg, rgba(106,168,255,.22), rgba(124,240,197,.14));
+      box-shadow: 0 14px 40px rgba(106,168,255,.12);
+    }
+    .btn.secondary{background: rgba(17,31,58,.55); color:var(--muted)}
+    .btn:hover{transform: translateY(-1px); border-color: rgba(106,168,255,.65)}
+    .meta{
+      display:flex; gap:14px; flex-wrap:wrap;
+      margin-top:18px; padding-top:18px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:13px;
+    }
+    .meta span{
+      display:inline-flex; align-items:center; gap:8px;
+      padding:8px 10px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background: rgba(11,18,32,.25);
+    }
+
+    main{margin-top:22px; display:grid; grid-template-columns: 1fr; gap:18px;}
+    @media(min-width: 980px){
+      main{grid-template-columns: 1fr 340px; align-items:start}
+      .sidebar{position:sticky; top:92px}
+    }
+    article{
+      border-radius:var(--radius);
+      border:1px solid var(--line);
+      background: rgba(15,26,48,.60);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .content{padding:26px 24px}
+    .content h2{
+      margin:22px 0 10px;
+      font-size: 22px;
+      letter-spacing:-.01em;
+    }
+    .content p{margin:12px 0; color: #d9e4ff}
+    .content ul{margin:10px 0 14px 18px; color:#d9e4ff}
+    .content li{margin:8px 0}
+    .callout{
+      margin:18px 0 6px;
+      padding:16px 16px;
+      border-radius:16px;
+      border:1px solid rgba(124,240,197,.28);
+      background: linear-gradient(180deg, rgba(124,240,197,.10), rgba(11,18,32,.22));
+      color:#eafff7;
+    }
+    .callout strong{color:#f2fff9}
+    .quote{
+      margin:18px 0;
+      padding:16px 16px;
+      border-left:4px solid rgba(106,168,255,.7);
+      border-radius:14px;
+      background: rgba(17,31,58,.55);
+      color:var(--muted);
+    }
+    .divider{height:1px; background:var(--line); margin:22px 0}
+    .sidebar{
+      border-radius:var(--radius);
+      border:1px solid var(--line);
+      background: rgba(15,26,48,.55);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .side-inner{padding:18px 16px}
+    .side-title{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+      margin:0 0 10px;
+      font-size:14px;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      color:var(--muted);
+    }
+    .card{
+      border:1px solid var(--line);
+      background: rgba(17,31,58,.55);
+      border-radius:16px;
+      padding:14px;
+      margin-top:12px;
+    }
+    .card h3{margin:0 0 8px; font-size:16px}
+    .card p{margin:0; color:var(--muted); font-size:14px}
+    .list{
+      margin:10px 0 0; padding:0; list-style:none;
+    }
+    .list li{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:10px 0;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:14px;
+    }
+    .badge{
+      flex:0 0 auto;
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid var(--line);
+      background: rgba(11,18,32,.28);
+      color:#cfe0ff;
+    }
+    footer{
+      margin-top:22px;
+      padding:18px 16px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background: rgba(15,26,48,.55);
+      color:var(--muted);
+      text-align:center;
+    }
+    .small{font-size:12px; color:rgba(183,198,238,.85)}
+    .hr{height:1px; background:var(--line); margin:14px 0}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <div class="topbar">
+      <a class="brand" href="#" aria-label="FireCodes AI Home">
+        <span class="logo" aria-hidden="true"></span>
+        <span>FireCodes AI</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a class="pill" href="#overview">Overview</a>
+        <a class="pill" href="#features">Features</a>
+        <a class="pill" href="#audience">Who It’s For</a>
+        <a class="pill" href="#faq">FAQ</a>
+        <a class="pill" href="#get-started">Get Started</a>
+      </nav>
+    </div>
+
+    <header class="hero" id="overview">
+      <div class="hero-inner">
+        <span class="kicker"><span class="dot" aria-hidden="true"></span> AI-powered fire code research</span>
+        <h1>Fast. Simple. Reliable Fire Code Solutions.</h1>
+        <p class="sub">
+          FireCodes AI is built for fire protection professionals who need clear answers and direct code references,
+          without wasting hours flipping through books, PDFs, and scattered bookmarks.
+        </p>
+
+        <div class="cta-row">
+          <a class="btn primary" href="#get-started">Try FireCodes AI</a>
+          <a class="btn secondary" href="#features">See what it does</a>
+        </div>
+
+        <div class="meta" aria-label="Key highlights">
+          <span>✅ Code-backed answers</span>
+          <span>🔎 AI-powered search</span>
+          <span>📌 Section references included</span>
+          <span>📱 Works on desktop + mobile</span>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <article>
+        <div class="content">
+          <h2 id="features">Stop wasting hours on code research</h2>
+          <p>
+            If you work in fire protection, you already know the pattern. The answer is in there somewhere.
+            But finding it usually means bouncing between code books, checking editions, verifying adoption language,
+            and then still having to explain your reasoning to someone else.
+          </p>
+          <p>
+            <a href="https://firecodes.ai">FireCodes AI</a> is an AI-powered tool built for Fire Protection Specialists to navigate state-adopted fire codes with ease.
+            Ask a question in plain English. Get a clear answer in seconds. And get direct references to the exact code section so you can
+            verify, document, and move forward with confidence.
+          </p>
+
+          <div class="callout">
+            <strong>Bottom line:</strong> This isn’t about replacing professional judgment.
+            It’s about making research faster, cleaner, and easier to validate.
+          </div>
+
+          <h2>What FireCodes AI does</h2>
+          <p>
+            FireCodes AI gives you instant, code-backed responses to fire code questions based on state-adopted code books.
+            You type a question, and the platform returns a readable answer plus the exact section reference that supports it.
+          </p>
+
+          <div class="quote">
+            <strong>Example use case:</strong> You ask about minimum discharge density for residential sprinklers inside a dwelling unit.
+            FireCodes AI responds with the requirement and the cited code section so you can verify it quickly and keep your work moving.
+          </div>
+
+          <h2>Why references matter</h2>
+          <p>
+            A plain answer without a citation is risky in this industry. Even if it’s right, you still have to prove it, defend it,
+            and document it. FireCodes AI includes full code references with every answer so you can verify requirements, support decisions,
+            and communicate clearly with AHJs, project teams, and reviewers.
+          </p>
+
+          <ul>
+            <li>Verify the requirement in the exact section</li>
+            <li>Document it for submittals and internal review</li>
+            <li>Reduce disputes caused by vague “I think it says…” conversations</li>
+            <li>Keep teams aligned on the same source and citation</li>
+          </ul>
+
+          <div class="divider"></div>
+
+          <h2>Select the codebook that matches your project</h2>
+          <p>
+            Codes vary by state and adoption. FireCodes AI is designed around state-specific codebooks so you can focus on the sources that
+            match your project location and requirements. The goal is simple: you’re not getting generic answers. You’re getting responses aligned
+            with the state-adopted books you rely on.
+          </p>
+
+          <h2 id="audience">Built for fire protection professionals</h2>
+          <p>
+            FireCodes AI is purpose-built for the real-world roles that live in these codes every day.
+            It supports quick code lookup for common project questions, design coordination, installation checks, and inspections.
+          </p>
+
+          <ul>
+            <li><strong>Fire Protection &amp; Fire Life Safety Engineers:</strong> speed up research that affects design decisions and compliance.</li>
+            <li><strong>Fire Protection Subcontractors &amp; Designers:</strong> find relevant sections faster and reduce rework.</li>
+            <li><strong>Fire Inspectors &amp; AHJs:</strong> quickly locate code sections in the field for verification and enforcement support.</li>
+            <li><strong>General Contractors:</strong> reduce delays by checking requirements early and avoiding preventable change orders.</li>
+          </ul>
+
+          <h2>Made to work where you work</h2>
+          <p>
+            Some questions happen at your desk. A lot happen on site walks, in meetings, and mid-coordination call.
+            FireCodes AI is designed for seamless use on desktop and mobile so you can confirm requirements when decisions are being made.
+          </p>
+
+          <h2>Supporting teams of all sizes</h2>
+          <p>
+            Whether you’re a solo engineer or part of a multi-seat organization, FireCodes AI is built to scale.
+            When everyone can pull the same section instantly, teams reduce miscommunication and speed up approvals across the board.
+          </p>
+
+          <div class="divider"></div>
+
+          <h2 id="faq">Frequently Asked Questions</h2>
+
+          <p><strong>What types of fire codes does FireCodes AI cover?</strong><br>
+            FireCodes AI focuses on state-adopted fire codes across key areas like fire sprinklers, fire alarms, and life safety systems.
+          </p>
+
+          <p><strong>How accurate is the information provided?</strong><br>
+            FireCodes AI provides code-backed answers with supporting references so you can quickly find what you need.
+            You still apply your professional expertise to interpret and apply the code appropriately to your specific conditions.
+          </p>
+
+          <p><strong>Can it help with state-specific compliance?</strong><br>
+            Yes. FireCodes AI is built around state-specific regulations and lets you choose the code books that match your project needs.
+          </p>
+
+          <p><strong>Is it only for engineers?</strong><br>
+            No. It’s designed for engineers, subcontractors, inspectors, and general contractors who need fast code lookup with citations.
+          </p>
+
+          <p><strong>How does FireCodes AI stay updated?</strong><br>
+            The platform is built to align with state publications so it can track and reflect updated fire code information as it becomes available.
+          </p>
+
+          <div class="divider"></div>
+
+          <h2 id="get-started">Ready to begin?</h2>
+          <p>
+            If you’re tired of wasting time digging through code resources, and you want a faster way to get code-backed answers with real references,
+            FireCodes AI is built for exactly that.
+          </p>
+          <p>
+            <strong>Save time. Improve workflow efficiency. Make fire code research straightforward.</strong>
+            Try FireCodes AI and see how quickly it fits into the way you already work.
+          </p>
+
+          <div class="cta-row">
+            <a class="btn primary" href="https://firecodes.ai" target="_blank" rel="noopener">Visit FireCodes AI</a>
+            <a class="btn secondary" href="#overview">Back to top</a>
+          </div>
+
+          <div class="hr"></div>
+          <p class="small">
+            Disclaimer: FireCodes AI supports faster research by providing code-backed references. Always apply professional judgment and confirm
+            requirements with the applicable authority having jurisdiction (AHJ) and project conditions.
+          </p>
+        </div>
+      </article>
+
+      <aside class="sidebar" aria-label="Sidebar">
+        <div class="side-inner">
+          <div class="side-title">
+            <span>Quick Summary</span>
+            <span class="badge">FireCodes AI</span>
+          </div>
+
+          <div class="card">
+            <h3>What it is</h3>
+            <p>
+              An AI-powered fire code assistant that returns clear answers with direct code section references.
+            </p>
+          </div>
+
+          <div class="card">
+            <h3>What it helps with</h3>
+            <ul class="list">
+              <li><span class="badge">Speed</span> Reduce time spent searching code books</li>
+              <li><span class="badge">Clarity</span> Get readable answers in plain language</li>
+              <li><span class="badge">Proof</span> Back up answers with code references</li>
+              <li><span class="badge">Flow</span> Keep projects moving with fewer delays</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>Best for</h3>
+            <p>Engineers, subcontractors, inspectors, and general contractors working with state-adopted fire codes.</p>
+          </div>
+
+          <div class="card">
+           
+            <p>
+              “Try FireCodes AI” or “Get code-backed answers fast.”
+            </p>
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <div><strong>FireCodes AI</strong> — Fast. Simple. Reliable Fire Code Solutions.</div>
+      <div class="small">© <span id="year"></span> FireCodes AI. All rights reserved.</div>
+    </footer>
+
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
